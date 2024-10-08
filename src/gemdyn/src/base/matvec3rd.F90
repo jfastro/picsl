@@ -178,7 +178,7 @@
 
          do j= ds_j0, ds_jn
             do i= ds_i0, ds_in
-             if((i.le.ds_i0).or.(i.ge.ds_in).or.(j.le.ds_j0).or.(j.ge.ds_jn)) then
+             if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then 
                r1(i)= GVM%mc_iJz_8(i,j,k  )*(ext_q(i,j,k+1)-ext_q(i,j,k  )) !dqdz(k  )
                r2(i)= GVM%mc_iJz_8(i,j,k-1)*(ext_q(i,j,k  )-ext_q(i,j,k-1)) !dqdz(k-1)
                r3(i)= half*(ext_q(i,j,k  )+ext_q(i,j,k+1)) !qbarz(k  )

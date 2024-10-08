@@ -203,58 +203,27 @@
             Rvv(i,j,k) = a*rhsv_mid(i,j,k) - b*rhsv_dep(i,j,k) 
          end do
          end do
-!        do j= ds_j0, ds_jn
-!        do i= i00, inn
-!           barz = Ver_wp_8%m(k)*tt0(i  ,j,k)+Ver_wm_8%m(k)*tt0(i  ,j,km)
-!           barzp= Ver_wp_8%m(k)*tt0(i+1,j,k)+Ver_wm_8%m(k)*tt0(i+1,j,km)
-!           t_interp = (barz+barzp)*half/Cstv_Tstr_8-one
-!           v_interp = 0.25d0*(vt0(i  ,j,k)+vt0(i  ,j-1,k)+&
-!                              vt0(i+1,j,k)+vt0(i+1,j-1,k))
-!           Nuu(i,j,k)= t_interp*( qt0(i+1,j,k) - qt0(i,j,k) ) * geomh_invDX_8(j) &
-!                       - ( Cori_fcoru_8(i,j) + geomh_tyoa_8(j) * ut0(i,j,k) ) * v_interp &
-!                       - t_interp*GVM%mc_Jx_8(i,j,k) * ( &
-!                         Ver_wp_8%m(k)*half*( (qt0(i+1,j,k+1)-qt0(i+1,j,k ))*GVM%mc_iJz_8(i+1,j,k )   &
-!                                             +(qt0(i  ,j,k+1)-qt0(i  ,j,k ))*GVM%mc_iJz_8(i  ,j,k ) ) &
-!                        +Ver_wm_8%m(k)*half*( (qt0(i+1,j,k  )-qt0(i+1,j,km))*GVM%mc_iJz_8(i+1,j,km)   &
-!                                             +(qt0(i  ,j,k  )-qt0(i  ,j,km))*GVM%mc_iJz_8(i  ,j,km) ) )
-!        end do
-!        end do         
+
          do j= ds_j0, ds_jn
          do i= i00, inn
+            if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then
+            dqdx = ( qt0(i+1,j,k) - qt0(i,j,k) ) * geomh_invDX_8(j)  
+            else
             dqdx = Hderiv(qt0(i-1,j,k), qt0(i,j,k), &
                           qt0(i+1,j,k), qt0(i+2,j,k), geomh_invDX_8(j))
-
-!           Nuu(i,j,k) =  t2u(i,j,k)*dqdx &
-!                       - ( Cori_fcoru_8(i,j) + geomh_tyoa_8(j) * ut0(i,j,k) ) * v2u(i,j,k) &
-!                       - t2u(i,j,k)*(dqdx - dqz2u(i,j,k)) 
+            endif
             Nuu(i,j,k) = - ( Cori_fcoru_8(i,j) + geomh_tyoa_8(j) * ut0(i,j,k) ) * v2u(i,j,k) &
                         - t2u(i,j,k)*(dqdx - dqz2u(i,j,k)) 
          end do
          end do         
-
-!        do j= j00, jnn
-!        do i= ds_i0, ds_in
-!           barz = Ver_wp_8%m(k)*tt0(i,j  ,k)+Ver_wm_8%m(k)*tt0(i,j  ,km)
-!           barzp= Ver_wp_8%m(k)*tt0(i,j+1,k)+Ver_wm_8%m(k)*tt0(i,j+1,km)
-!           t_interp = (barz+barzp)*half/Cstv_Tstr_8-one
-!           u_interp = 0.25d0*(ut0(i,j,k)+ut0(i-1,j,k)+ut0(i,j+1,k)+ut0(i-1,j+1,k))
-!           Nvv(i,j,k)= t_interp*( qt0(i,j+1,k) - qt0(i,j,k) ) * geomh_invDY_8 &
-!                       + ( Cori_fcorv_8(i,j) + geomh_tyoav_8(j) * u_interp ) * u_interp &
-!                       - t_interp*GVM%mc_Jy_8(i,j,k) * ( &
-!                         Ver_wp_8%m(k)*half*( (qt0(i,j+1,k+1)-qt0(i,j+1,k ))*GVM%mc_iJz_8(i,j+1,k )   &
-!                                             +(qt0(i,j  ,k+1)-qt0(i,j  ,k ))*GVM%mc_iJz_8(i,j  ,k ) ) &
-!                        +Ver_wm_8%m(k)*half*( (qt0(i,j+1,k  )-qt0(i,j+1,km))*GVM%mc_iJz_8(i,j+1,km)   &
-!                                             +(qt0(i,j  ,k  )-qt0(i,j  ,km))*GVM%mc_iJz_8(i,j  ,km) ) )
-!        end do
-!        end do
          do j= j00, jnn
          do i= ds_i0, ds_in
+            if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then
+            dqdy = ( qt0(i,j+1,k) - qt0(i,j,k) ) * geomh_invDY_8
+            else
             dqdy = Hderiv(qt0(i,j-1,k),qt0(i  ,j,k),&
                           qt0(i,j+1,k),qt0(i,j+2,k),geomh_invDY_8)
-
-!           Nvv(i,j,k)= t2v(i,j,k)*dqdy &
-!                       + ( Cori_fcorv_8(i,j) + geomh_tyoav_8(j) * u2v(i,j,k)) * u2v(i,j,k) &
-!                       - t2v(i,j,k)*(dqdy - dqz2v(i,j,k))
+            endif
             Nvv(i,j,k)= ( Cori_fcorv_8(i,j) + geomh_tyoav_8(j) * u2v(i,j,k)) * u2v(i,j,k) &
                         - t2v(i,j,k)*(dqdy - dqz2v(i,j,k))
          end do
@@ -277,15 +246,12 @@
          end do
       end do
       
-      call HLT_split (1, l_nk, HLT_np, HLT_start, HLT_end)
-!     call gem_xch_halo_8 ( Ruu(l_minx,l_miny,HLT_start),&
-!                l_minx,l_maxx,l_miny,l_maxy, HLT_np,-1)
-!     call gem_xch_halo_8 ( Rvv(l_minx,l_miny,HLT_start),&
-!                l_minx,l_maxx,l_miny,l_maxy, HLT_np,-1)
       do k=1, l_nk
          Ruu(:,:,k)= Ruu(:,:,k) - Nuu(:,:,k)
          Rvv(:,:,k)= Rvv(:,:,k) - Nvv(:,:,k)
       end do
+
+      call HLT_split (1, l_nk, HLT_np, HLT_start, HLT_end)
       call gem_xch_halo_8 ( Ruu(l_minx,l_miny,HLT_start),&
                  l_minx,l_maxx,l_miny,l_maxy, HLT_np,-1)
       call gem_xch_halo_8 ( Rvv(l_minx,l_miny,HLT_start),&
@@ -302,7 +268,7 @@
          do j= ds_j0, ds_jn
          do i= ds_i0, ds_in
             Rqq = a*rhsc_mid(i,j,k ) - b*rhsc_dep(i,j,k )
-            if((i.le.ds_i0).or.(i.ge.ds_in).or.(j.le.ds_j0).or.(j.ge.ds_jn)) then
+            if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then
              dudx= (Ruu(i,j,k)-Ruu(i-1,j,k))*geomh_invDXM_8(j)
              dvdy= (Rvv(i,j  ,k)*geomh_cyM_8(j  ) - &
                    Rvv(i,j-1,k)*geomh_cyM_8(j-1))*geomh_invDYM_8(j)
