@@ -138,20 +138,20 @@
 !!$               barzQw = Qw(i,j,k)*Ver_wp_8%m(k) + Qw(i,j,k-1)*Ver_wm_8%m(k)
 !!$               dzQw   = Ver_idz_8%m(k)*(Qw(i,j,k)-Qw(i,j,k-1))
 
-               dxQu = Hderiv8(Qu(i-2,j,k), Qu(i-1,j,k), &
-                              Qu(i  ,j,k), Qu(i+1,j,k), geomh_invDXM_8(j))
+               dxQu = Hderiv8(Qu(i-1,j,k), Qu(i,j,k), &
+                              Qu(i+1  ,j,k), Qu(i+2,j,k), geomh_invDXM_8(j))
 
-               dyQv = Hderiv8(Qv(i,j-2,k)*geomh_cyM_8(j-2), &
-                              Qv(i,j-1,k)*geomh_cyM_8(j-1), &
-                              Qv(i,j  ,k)*geomh_cyM_8(j  ), &
-                              Qv(i,j+1,k)*geomh_cyM_8(j+1), &
+               dyQv = Hderiv8(Qv(i,j-1,k)*geomh_cyM_8(j-1), &
+                              Qv(i,j,k)*geomh_cyM_8(j), &
+                              Qv(i,j+1  ,k)*geomh_cyM_8(j+1 ), &
+                              Qv(i,j+2,k)*geomh_cyM_8(j+2), &
                               geomh_invDYM_8(j) )
 
-               barxQu = Hstag8(Qu(i-2,j,k), Qu(i-1,j,k),&
-                               Qu(i  ,j,k), Qu(i+1,j,k) )
+               barxQu = Hstag8(Qu(i-1,j,k), Qu(i,j,k),&
+                               Qu(i+1 ,j,k), Qu(i+2,j,k) )
 
-               baryQv = Hstag8(Qv(i,j-2,k), Qv(i,j-1,k),&
-                               Qv(i,j  ,k), Qv(i,j+1,k) )
+               baryQv = Hstag8(Qv(i,j-1,k), Qv(i,j,k),&
+                               Qv(i,j+1  ,k), Qv(i,j+2,k) )
 
                barzQw =  Qw(i,j,km2) * CWt2m(1,k) &
                       +  Qw(i,j,km1) * CWt2m(2,k) &

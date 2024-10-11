@@ -264,17 +264,17 @@
          do j= ds_j0, ds_jn
          do i= ds_i0, ds_in
             Rqq = a*rhsc_mid(i,j,k ) - b*rhsc_dep(i,j,k )
-             dudx = Hderiv8(Ruu(i-2,j,k), Ruu(i-1,j,k), &
-                           Ruu(i  ,j,k), Ruu(i+1,j,k), geomh_invDXM_8(j))
-             dvdy = Hderiv8(Rvv(i,j-2,k)*geomh_cyM_8(j-2), &
-                           Rvv(i,j-1,k)*geomh_cyM_8(j-1), &
-                           Rvv(i,j  ,k)*geomh_cyM_8(j  ), &
-                           Rvv(i,j+1,k)*geomh_cyM_8(j+1), &
+             dudx = Hderiv8(Ruu(i-1,j,k), Ruu(i,j,k), &
+                           Ruu(i+1  ,j,k), Ruu(i+2,j,k), geomh_invDXM_8(j))
+             dvdy = Hderiv8(Rvv(i,j-1,k)*geomh_cyM_8(j-1), &
+                           Rvv(i,j,k)*geomh_cyM_8(j), &
+                           Rvv(i,j+1  ,k)*geomh_cyM_8(j+1  ), &
+                           Rvv(i,j+2,k)*geomh_cyM_8(j+2), &
                            geomh_invDYM_8(j))
-             ubx = Hstag8(Ruu(i-2,j,k), Ruu(i-1,j,k), &
-                         Ruu(i  ,j,k), Ruu(i+1,j,k))
-             vby = Hstag8(Rvv(i,j-2,k), Rvv(i,j-1,k), &
-                         Rvv(i,j  ,k), Rvv(i,j+1,k))
+             ubx = Hstag8(Ruu(i-1,j,k), Ruu(i,j,k), &
+                         Ruu(i+1  ,j,k), Ruu(i+2,j,k))
+             vby = Hstag8(Rvv(i,j-1,k), Rvv(i,j,k), &
+                         Rvv(i,j+1  ,k), Rvv(i,j+2,k))
             !compute vertical staggering of Rzz: thermo lvl -> mom lvl center point
             zzbz = Rzz(i,j,km2) * CWt2m(1,k) & 
                  + Rzz(i,j,km1) * CWt2m(2,k) & 
