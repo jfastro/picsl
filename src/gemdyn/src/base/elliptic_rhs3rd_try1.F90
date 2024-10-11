@@ -206,7 +206,7 @@
 
          do j= ds_j0, ds_jn
          do i= i00, inn
-            if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then
+            if((i.eq.ds_i0.and.l_west).or.(i.eq.ds_in.and.l_east).or.(j.eq.ds_j0.and.l_south).or.(j.eq.ds_jn.and.l_north)) then
             dqdx = ( qt0(i+1,j,k) - qt0(i,j,k) ) * geomh_invDX_8(j)  
             else
             dqdx = Hderiv(qt0(i-1,j,k), qt0(i,j,k), &
@@ -218,7 +218,7 @@
          end do         
          do j= j00, jnn
          do i= ds_i0, ds_in
-            if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then
+            if((i.eq.ds_i0.and.l_west).or.(i.eq.ds_in.and.l_east).or.(j.eq.ds_j0.and.l_south).or.(j.eq.ds_jn.and.l_north)) then
             dqdy = ( qt0(i,j+1,k) - qt0(i,j,k) ) * geomh_invDY_8
             else
             dqdy = Hderiv(qt0(i,j-1,k),qt0(i  ,j,k),&
@@ -268,7 +268,7 @@
          do j= ds_j0, ds_jn
          do i= ds_i0, ds_in
             Rqq = a*rhsc_mid(i,j,k ) - b*rhsc_dep(i,j,k )
-            if((i.le.ds_i0.and.l_west).or.(i.ge.ds_in.and.l_east).or.(j.le.ds_j0.and.l_south).or.(j.ge.ds_jn.and.l_north)) then
+            if((i.eq.ds_i0.and.l_west).or.(i.eq.ds_in.and.l_east).or.(j.eq.ds_j0.and.l_south).or.(j.eq.ds_jn.and.l_north)) then
              dudx= (Ruu(i,j,k)-Ruu(i-1,j,k))*geomh_invDXM_8(j)
              dvdy= (Rvv(i,j  ,k)*geomh_cyM_8(j  ) - &
                    Rvv(i,j-1,k)*geomh_cyM_8(j-1))*geomh_invDYM_8(j)
