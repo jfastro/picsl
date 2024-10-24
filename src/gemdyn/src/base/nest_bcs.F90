@@ -29,9 +29,11 @@
 !
 !----------------------------------------------------------------------
 !
+      print * , 'NEST_INT'
       if (.not. Lam_ctebcs_L) call nest_intt ()
       invT_8= 3.0/(2.0*F_dt_8)
 
+      print * , 'NEST_BCS_T0'
       call nest_bcs_t0 ( invT_8, F_rhsu, F_rhsv, Minx,Maxx,Miny,Maxy,Nk )
 !
 !----------------------------------------------------------------------

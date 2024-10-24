@@ -19,6 +19,7 @@
       subroutine nest_indata ( F_u , F_v, F_w, F_t , F_q, F_zd  , &
                                F_tr, F_topo, F_stag_L, F_datev_S, &
                                Mminx, Mmaxx, Mminy, Mmaxy, Nk, Ntr )
+
       use, intrinsic :: iso_fortran_env
       use dyn_fisl_options
       use gem_options
@@ -181,6 +182,7 @@
          endif
       endif
       
+      print *, 'NEST_INDATA_SVR', F_datev_S
       call inp_data (F_u , F_v, F_w, F_t , F_q, F_zd, p0, F_tr     ,&
                      F_topo(l_minx,l_miny,1),F_topo(l_minx,l_miny,2),&
                 .true.,F_datev_S,l_minx,l_maxx,l_miny,l_maxy,G_nk,Ntr)

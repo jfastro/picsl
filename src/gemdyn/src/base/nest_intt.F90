@@ -45,11 +45,14 @@
 !     a single + broadcast strategy for tx
 !!$omp single
       dayfrac = Nest_current_dayfrac_8*rsid
+      print *, 'INCDATSD', datev, Lam_current_S
       call incdatsd  (datev, Step_runstrt_S, dayfrac)
+      print *, 'INCDATSD2', datev, Lam_current_S
       call prsdate   (yy,mo,dd,hh,mm,ss,dum,datev)
       call pdfjdate2 (tx, yy,mo,dd,hh,mm,ss)
 !!$omp end single copyprivate(tx)
 
+      print *, 'NEST_INTT', Step_runstrt_S
       dayfrac = Step_nesdt*rsid
       
       call gtmg_start (90, 'NEST_input', 20)
@@ -76,17 +79,23 @@
          if ( previous_S == Step_runstrt_S) stag_L= .false.
 !!$omp end single copyprivate(stag_L,previous_S)
 
+         print *, 'NEST_INDATA', previous_S
          call nest_indata&
            ( nest_u_fin, nest_v_fin, nest_w_fin, nest_t_fin ,nest_q_fin,&
             nest_zd_fin, nest_tr_fin,nest_fullme_fin       ,&
             stag_L,previous_S,l_minx,l_maxx,l_miny,l_maxy,G_nk,Tr3d_ntr )
       end if
 !$OMP BARRIER
+
+      print *, 'NEST_INTT', Step_runstrt_S
+
       if (tx > Lam_tfin) then
 !!$omp single
          Lam_tdeb       = Lam_tfin
 
+         print *, 'INCDATSV', datev, Lam_current_S
          call incdatsd (datev, Lam_current_S, dayfrac)
+         print *, 'INCDATSV2:', datev, Lam_current_S
          Lam_current_S = datev
          call prsdate   (yy,mo,dd,hh,mm,ss,dum,Lam_current_S)
          call pdfjdate2 (Lam_tfin, yy,mo,dd,hh,mm,ss)
@@ -101,10 +110,16 @@
          nest_tr_deb = nest_tr_fin
 !!$omp end single
 
-         call nest_indata_svr&
+      print *, 'NEST_INTT_SVR', Step_runstrt_S, Lam_current_S
+      !  call nest_indata_svr&
+         ! ( nest_u_fin, nest_v_fin, nest_w_fin, nest_t_fin ,nest_q_fin,&
+         !  nest_zd_fin, nest_tr_fin,nest_fullme_fin       ,&
+         !  Lam_current_S,l_minx,l_maxx,l_miny,l_maxy,G_nk,Tr3d_ntr )
+         call nest_indata&
            ( nest_u_fin, nest_v_fin, nest_w_fin, nest_t_fin ,nest_q_fin,&
             nest_zd_fin, nest_tr_fin,nest_fullme_fin       ,&
-            Lam_current_S,l_minx,l_maxx,l_miny,l_maxy,G_nk,Tr3d_ntr )
+            stag_L,Lam_current_S,l_minx,l_maxx,l_miny,l_maxy,G_nk,Tr3d_ntr )
+      print *, 'NEST_INTT_SVR_END', Step_runstrt_S
 !$OMP BARRIER
 
          topo_diff= 0
