@@ -84,7 +84,7 @@
       call gtmg_start (73, 'MATVEC2', 25 )
 
 !!$omp do collapse(2)
-      if(1.eq.1)then
+      if(0.eq.1)then
       do k=k0,l_nk
          do j= j0, jn
             km=max(k-1,1)

@@ -95,6 +95,8 @@
       call inp_src_levels ( srclev, nka, TT_ip1_list, Inp_vgd_src,Sp0_q,&
                 Slsp0_q,GZ3d%valq,GZ3d%ip1, l_minx,l_maxx,l_miny,l_maxy)
 
+     !F_s(:,:)=GZ3d%valq(:,:,1)
+
       call inp_dst_levels ( dstlev, Ver_vgdobj, Ver_ip1%t,&
                             Dp0_q, Dlsp0_q,G_nk )
 
