@@ -172,6 +172,17 @@
                  thread_s128(1:4,0:OMP_get_max_threads()-1),&
                  thread_s2(1:2,1:sol_im+1,0:OMP_get_max_threads()-1))
 
+       !needed for matvec lateral boundary conditions
+       allocate (m_west(l_ni),m_east(l_ni),m_south(l_nj),m_north(l_nj))
+       m_west=1.d0 ; m_east=1.d0 ; m_south=1.d0 ; m_north=1.d0
+       if (.not.Grd_yinyang_L) then
+          if (l_west ) m_west(1+pil_w    ) = 0.
+          if (l_east ) m_east(l_ni-pil_e ) = 0.
+          if (l_south) m_south(1+pil_s   ) = 0.
+          if (l_north) m_north(l_nj-pil_n) = 0.
+       endif
+
+
        dimH= (l_maxx-l_minx+1)*(l_maxy-l_miny+1)
        dim = dimH*G_nk
        allocate (sol_ws(6*dim))
