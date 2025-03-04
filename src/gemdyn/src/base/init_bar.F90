@@ -31,8 +31,10 @@
       use step_options
       use tdpack
       use tr3d
+      use tdpack
       use ver
       use wil_options
+      use HORgrid_options
       implicit none
 
       !object
@@ -76,6 +78,14 @@
          do k=1,G_nk+1
             qt1(i0:in,j0:jn,k) = (p0(i0:in,j0:jn) - FI_8)/grav_8
          end do
+
+        !Read orography (ME) field from geophysical file
+        call get_topo ()
+        fis0(i0:in,j0:jn) = topo_high(i0:in,j0:jn,1)*0.01
+        if (Grd_yinyang_L) then
+         call yyg_xchng_hlt (fis0, l_minx,l_maxx,l_miny,l_maxy, &
+                             l_ni,l_nj, 6, .false., 'CUBIC', .true.)
+        endif
 
       end if
 
