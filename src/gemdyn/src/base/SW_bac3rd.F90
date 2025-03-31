@@ -35,6 +35,7 @@
       use metric
       use ctrl
       use yyg_param
+      use stat_mpi, only: statf_dm
       use, intrinsic :: iso_fortran_env
       implicit none
 
@@ -121,6 +122,9 @@
       end do
 !!$omp enddo nowait
 
+      call statf_dm (ut0, 'ut0', 1, 'BAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (vt0, 'vt0', 1, 'BAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (qt0, 'qt0', 1, 'BAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
 
 !     ---------------------------------------------------------------
 !

@@ -48,6 +48,7 @@
       use gem_options
       use wil_options
       use ptopo
+      use stat_mpi, only: statf_dm
 
       use, intrinsic :: iso_fortran_env
       implicit none
@@ -116,9 +117,7 @@
 
          print_conv = .TRUE.
          call gtmg_start (29, 'SOL', 20)
-!!$!$omp single
-!!$      call statf_dm (Sol_rhs, 'RHS', 1, 'TSTP', 1,ni,1,nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
-!!$!$omp end single
+         call statf_dm (Sol_rhs, 'RHS', 1, 'TSTP', 1,ni,1,nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
 
          call sol_fgmres (print_conv)
          

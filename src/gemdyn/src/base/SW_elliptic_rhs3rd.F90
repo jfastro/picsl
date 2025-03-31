@@ -33,6 +33,8 @@
       use glb_pil
       use stat_mpi
       use yyg_param
+      use stat_mpi, only: statf_dm
+
       implicit none
 
       integer, intent(in) :: k0, k0t
@@ -76,6 +78,10 @@
 
       call SW_prerhs3rd (v2u,u2v,l_minx,l_maxx,l_miny,l_maxy,G_nk)
 
+      call statf_dm (ut0, 'ut0', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (vt0, 'vt0', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (qt0, 'qt0', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+
       do k=1, l_nk
          do j= 1, l_nj
          do i= 1, l_ni
@@ -106,11 +112,16 @@
          end do
          end do
       end do
+
+      call statf_dm (Nuu, 'NUU', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (Nvv, 'NVV', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
       
       do k=1, l_nk
          Ruu(:,:,k)= Ruu(:,:,k) - Nuu(:,:,k)
          Rvv(:,:,k)= Rvv(:,:,k) - Nvv(:,:,k)
       end do
+
+      print *, 'elliptic_RHS,Ruu,Rvv,Nuu,Nvv:',Ruu(1,1,1), Rvv(1,1,1), Nuu(1,1,1), Nvv(1,1,1)
 
       call HLT_split (1, l_nk, HLT_np, HLT_start, HLT_end)
       call gem_xch_halo_8 ( Ruu(l_minx,l_miny,HLT_start),&
@@ -118,6 +129,9 @@
       call gem_xch_halo_8 ( Rvv(l_minx,l_miny,HLT_start),&
                  l_minx,l_maxx,l_miny,l_maxy, HLT_np,-1)
 
+      call statf_dm (Ruu, 'RUU', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (Rvv, 'RVV', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      print *, 'ut0,vt0,qt0:', qt0(1,1,1), ut0(1,1,1), vt0(1,1,1)
       do k=1, l_nk
          do j= ds_j0, ds_jn
          do i= ds_i0, ds_in
@@ -153,6 +167,9 @@
          end do
          end do
       end do
+      print *, 'Sol_rhs:', Sol_rhs(3,3,1)
+      call statf_dm (Sol_rhs, 'RHS', 1, 'ELLIP', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+
       
 !     ---------------------------------------------------------------
 !

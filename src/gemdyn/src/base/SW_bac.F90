@@ -34,6 +34,7 @@
       use ver
       use metric
       use ctrl
+      use stat_mpi, only: statf_dm
       use, intrinsic :: iso_fortran_env
       implicit none
 
@@ -56,10 +57,10 @@
          return
       end if
 
-      if (Schm_POSO.eq.3) then
-          call SW_bac3rd (F_dt_8, i0, j0, k0, in, jn, k0t)
-          return
-      endif
+!     if (Schm_POSO.eq.3) then
+!         call SW_bac3rd (F_dt_8, i0, j0, k0, in, jn, k0t)
+!         return
+!     endif
 
       tau_m_8  = (2.d0*F_dt_8) / 3.d0 
       tau_nh_8 = (2.d0*F_dt_8) / 3.d0 
@@ -100,6 +101,7 @@
       call gem_xch_halo ( qt0(l_minx,l_miny,HLT_start),&
                  l_minx,l_maxx,l_miny,l_maxy, HLT_np,-1)
 
+      call statf_dm (qt0, 'qt0', 1, 'BAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
 !!$omp do collapse(2)
       do k=k0, l_nk
          do j= j0, jn
@@ -130,6 +132,8 @@
       end do
 !!$omp enddo nowait
 
+      call statf_dm (ut0, 'ut0', 1, 'BAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (vt0, 'vt0', 1, 'BAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
 
 !     ---------------------------------------------------------------
 !

@@ -95,6 +95,7 @@
             end do
          end do
       end do
+      print *, 'vv,local:', vv(1,1,1,1),Sol_rhs(1,1,1) 
 
       do                        ! MAIN OUTER ITERATION
          local_dot(2)=0.d0

@@ -101,6 +101,8 @@
 
         end do
       end do
+
+      print *, ut1(1,1,1), vt1(1,1,1), qt1(1,1,1)
       
 !!$OMP BARRIER
 

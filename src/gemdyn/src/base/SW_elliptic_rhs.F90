@@ -98,6 +98,8 @@
          end do
          end do
       end do
+
+      print *, 'elliptic_RHS,Ruu,Rvv,Nuu,Nvv:',Ruu(1,1,1), Rvv(1,1,1), Nuu(1,1,1), Nvv(1,1,1)
       
       do k=1, l_nk
          Ruu(:,:,k)= Ruu(:,:,k) - Nuu(:,:,k)
@@ -130,6 +132,7 @@
          end do
          end do
       end do
+      print *, 'Sol_rhs:',Sol_rhs(1,1,1)
       
 !     ---------------------------------------------------------------
 !
