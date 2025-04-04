@@ -57,10 +57,10 @@
          return
       end if
 
-!     if (Schm_POSO.eq.3) then
-!         call SW_bac3rd (F_dt_8, i0, j0, k0, in, jn, k0t)
-!         return
-!     endif
+      if (Schm_POSO.eq.3) then
+          call SW_bac3rd (F_dt_8, i0, j0, k0, in, jn, k0t)
+          return
+      endif
 
       tau_m_8  = (2.d0*F_dt_8) / 3.d0 
       tau_nh_8 = (2.d0*F_dt_8) / 3.d0 
