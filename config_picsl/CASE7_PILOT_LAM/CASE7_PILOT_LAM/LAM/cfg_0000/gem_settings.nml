@@ -16,7 +16,7 @@
 
   Step_runstrt_S = '19781221.000000',
  &step
-  Fcst_end_S     = "120h"
+  Fcst_end_S     = "1h"
   Fcst_gstat_s   = '1h'
   Step_dt        = 3600.
   Fcst_nesdt_S   = '3600S'
