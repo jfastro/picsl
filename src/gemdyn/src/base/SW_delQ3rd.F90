@@ -49,10 +49,7 @@
                     l_minx,l_maxx,l_miny,l_maxy, HLT_np, -1)
       endif
 
-      if(Grd_yinyang_L) then
       do k=1,G_nk
-        !do j= ds_j0, ds_jn
-        !   do i= ds_i0, ds_in
          do j= 1, l_nj
             do i= 1, l_ni
               F_Qu(i,j,k)= Hderiv8(F_q(i-1,j,k), F_q(i,j,k), &
@@ -61,17 +58,57 @@
                                    F_q(i,j+1,k), F_q(i,j+2,k), geomh_invDY_8) 
             end do
          end do
-      end do
-      else
-      do k=1,G_nk
-         do j= ds_j0, ds_jn
-            do i= ds_i0, ds_in
-               F_Qu(i,j,k) = (F_q(i+1,j,k)-F_q(i,j,k))*geomh_invDX_8(j) 
-               F_Qv(i,j,k) = (F_q(i,j+1,k)-F_q(i,j,k))*geomh_invDY_8 
+         if (0.eq.1) then
+         if (l_west) then
+            i=pil_w
+            do j= 1, l_nj
+            !  F_Qu(  i,j,k)= (F_q(i+1,j,k)-F_q(i,j,k))*geomh_invDX_8(j)
+            !  F_Qu(1+i,j,k)= (F_q(i+2,j,k)-F_q(i+1,j,k))*geomh_invDX_8(j)
+            !  F_Qu(2+i,j,k)= (F_q(i+3,j,k)-F_q(i+2,j,k))*geomh_invDX_8(j)
+            !F_Qu(i,j,k)= Hderiv8(F_q(i,j,k), F_q(i+1,j,k), &
+            !                       F_q(i+2,j,k), F_q(i+3,j,k), geomh_invDX_8(j))
+            !F_Qu(i+1,j,k)= Hderiv8(F_q(i+1,j,k), F_q(i+2,j,k), &
+            !                      F_q(i+3,j,k), F_q(i+4,j,k), geomh_invDX_8(j))
             end do
-         end do
+         endif
+         if (l_south) then
+            j=pil_s
+            do i= 1, l_ni
+            !  F_Qv(i,  j,k)=  (F_q(i,j+1,k)-F_q(i,j,k))*geomh_invDY_8
+            !  F_Qv(i,1+j,k)=  (F_q(i,j+2,k)-F_q(i,j+1,k))*geomh_invDY_8 
+            !  F_Qv(i,2+j,k)=  (F_q(i,j+3,k)-F_q(i,j+2,k))*geomh_invDY_8 
+            !F_Qv(i,j,k)= Hderiv8(F_q(i,j,k), F_q(i,j+1,k)  , &
+            !                       F_q(i,j+2,k), F_q(i,j+3,k), geomh_invDY_8) 
+            !F_Qv(i,j+1,k)= Hderiv8(F_q(i,j+1,k), F_q(i,j+2,k)  , &
+            !                       F_q(i,j+3,k), F_q(i,j+4,k), geomh_invDY_8) 
+            end do
+         endif
+         if (l_east) then
+            i=l_ni-pil_e
+            do j= 1, l_nj
+            ! F_Qu(  i,j,k)= (F_q(i,j,k)-F_q(i-1,j,k))*geomh_invDX_8(j) 
+            ! F_Qu(i-1,j,k)= (F_q(i-1,j,k)-F_q(i-2,j,k))*geomh_invDX_8(j) 
+            ! F_Qu(i-2,j,k)= (F_q(i-2,j,k)-F_q(i-3,j,k))*geomh_invDX_8(j) 
+            !  F_Qu(i,j,k)= Hderiv8(F_q(i-3,j,k), F_q(i-2,j,k), &
+            !                       F_q(i-1,j,k), F_q(i,j,k), geomh_invDX_8(j)) 
+            !  F_Qu(i-1,j,k)= Hderiv8(F_q(i-4,j,k), F_q(i-3,j,k), &
+            !                       F_q(i-2,j,k), F_q(i-1,j,k), geomh_invDX_8(j)) 
+            end do
+         endif
+         if (l_north) then
+            j=l_nj-pil_n
+            do i= 1, l_ni
+            ! F_Qv(i,  j,k)=  (F_q(i,j,k)-F_q(i,j-1,k))*geomh_invDY_8 
+            ! F_Qv(i,j-1,k)=  (F_q(i,j-1,k)-F_q(i,j-2,k))*geomh_invDY_8
+            ! F_Qv(i,j-2,k)=  (F_q(i,j-2,k)-F_q(i,j-3,k))*geomh_invDY_8
+             ! F_Qv(i,j,k)= Hderiv8(F_q(i,j-3,k), F_q(i,j-2,k)  , &
+             !                      F_q(i,j-1,k), F_q(i,j,k), geomh_invDY_8) 
+             ! F_Qv(i,j-1,k)= Hderiv8(F_q(i,j-4,k), F_q(i,j-3,k)  , &
+             !                      F_q(i,j-2,k), F_q(i,j-1,k), geomh_invDY_8) 
+            end do
+         endif
+         endif
       end do
-      endif
 
       call HLT_split (1, G_nk, HLT_np, HLT_start, HLT_end)
       call gem_xch_halo_8 (F_Qu(l_minx,l_miny,HLT_start), l_minx,l_maxx,l_miny,l_maxy,HLT_np,-1 )
