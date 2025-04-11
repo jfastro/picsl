@@ -84,7 +84,12 @@
        end do
 !!$omp enddo
 
+      call statf_dm (F_q, 'F_q', 1, 'SWBAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+
       call SW_delQ3rd (F_q, l_minx,l_maxx,l_miny,l_maxy,Qu,Qv,1,l_nk)
+
+      call statf_dm (Qu, 'Qu', 1, 'SWBAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
+      call statf_dm (Qv, 'Qv', 1, 'SWBAC', 1,l_ni,1,l_nj,1,l_nk,1,1,1,G_ni,G_nj,l_nk,8)
 
 !     call HLT_split (1, G_nk+1, HLT_np, HLT_start, HLT_end)
 !     call gem_xch_halo ( qt0(l_minx,l_miny,HLT_start),&
